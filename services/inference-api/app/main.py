@@ -19,9 +19,8 @@ import os
 from contextlib import asynccontextmanager
 
 import joblib
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 from prometheus_client import make_asgi_app
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -71,7 +70,9 @@ async def lifespan(app: FastAPI):
     else:
         app.state.model = None
         MODEL_LOADED.set(0)
-        logger.warning("Modelo no encontrado en %s. El endpoint /predict fallará.", MODEL_PATH)
+        logger.warning(
+            "Modelo no encontrado en %s. El endpoint /predict fallará.", MODEL_PATH
+        )
 
     yield
 
@@ -86,7 +87,9 @@ app = FastAPI(
     description="API REST para predicción de especies Iris usando un modelo scikit-learn",
     version="1.0.0",
     lifespan=lifespan,
-    docs_url="/docs" if os.getenv("ENVIRONMENT", "development") != "production" else None,
+    docs_url=(
+        "/docs" if os.getenv("ENVIRONMENT", "development") != "production" else None
+    ),
     redoc_url=None,
 )
 

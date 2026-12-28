@@ -79,7 +79,9 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
     # En producción, ocultar el schema para no exponer la API públicamente
-    docs_url="/docs" if os.getenv("ENVIRONMENT", "development") != "production" else None,
+    docs_url=(
+        "/docs" if os.getenv("ENVIRONMENT", "development") != "production" else None
+    ),
     redoc_url=None,
 )
 

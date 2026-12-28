@@ -17,7 +17,7 @@ para mensajes de error descriptivos.
 import logging
 from typing import Any
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 
@@ -46,16 +46,18 @@ class ValidationError(Exception):
         """
         self.field = field
         self.value = value
-        super().__init__(f"Validation error on field '{field}': {message}. Got: {value}")
+        super().__init__(
+            f"Validation error on field '{field}': {message}. Got: {value}"
+        )
 
 
 # ── Rangos válidos de features ───────────────────────────────
 # Basados en el dataset Iris real con margen del 20% para flexibilidad
 FEATURE_RANGES = {
-    "sepal_length": {"min": 0.5, "max": 9.0},   # Real: 4.3 - 7.9 cm
-    "sepal_width":  {"min": 0.5, "max": 6.0},   # Real: 2.0 - 4.4 cm
-    "petal_length": {"min": 0.1, "max": 8.0},   # Real: 1.0 - 6.9 cm
-    "petal_width":  {"min": 0.1, "max": 3.5},   # Real: 0.1 - 2.5 cm
+    "sepal_length": {"min": 0.5, "max": 9.0},  # Real: 4.3 - 7.9 cm
+    "sepal_width": {"min": 0.5, "max": 6.0},  # Real: 2.0 - 4.4 cm
+    "petal_length": {"min": 0.1, "max": 8.0},  # Real: 1.0 - 6.9 cm
+    "petal_width": {"min": 0.1, "max": 3.5},  # Real: 0.1 - 2.5 cm
 }
 
 
@@ -92,7 +94,12 @@ class IrisFeatures(BaseModel):
         Returns:
             list: [sepal_length, sepal_width, petal_length, petal_width]
         """
-        return [self.sepal_length, self.sepal_width, self.petal_length, self.petal_width]
+        return [
+            self.sepal_length,
+            self.sepal_width,
+            self.petal_length,
+            self.petal_width,
+        ]
 
 
 # ── Función principal de validación ─────────────────────────
@@ -121,6 +128,10 @@ def validate_iris_features(data: dict) -> IrisFeatures:
         KeyError: Si falta alguna feature requerida.
         ValueError: Si algún valor no es numérico.
     """
+    for field in IrisFeatures.model_fields:
+        if field not in data:
+            raise KeyError(field)
+
     # Paso 1: Validar tipos con Pydantic
     # (lanza pydantic.ValidationError si hay problemas de tipo)
     try:
@@ -131,9 +142,9 @@ def validate_iris_features(data: dict) -> IrisFeatures:
     # Paso 2: Validar rangos de cada feature
     feature_values = {
         "sepal_length": features.sepal_length,
-        "sepal_width":  features.sepal_width,
+        "sepal_width": features.sepal_width,
         "petal_length": features.petal_length,
-        "petal_width":  features.petal_width,
+        "petal_width": features.petal_width,
     }
 
     for field_name, value in feature_values.items():
@@ -143,7 +154,7 @@ def validate_iris_features(data: dict) -> IrisFeatures:
         if value <= 0:
             raise ValidationError(
                 field=field_name,
-                message=f"El valor debe ser positivo (> 0)",
+                message="El valor debe ser positivo (> 0)",
                 value=value,
             )
 

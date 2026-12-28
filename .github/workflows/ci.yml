@@ -100,7 +100,7 @@ jobs:
 
       - name: Subir reporte de seguridad
         uses: actions/upload-artifact@v4
-        if: always()
+        if: failure() || github.event_name != 'pull_request'
         with:
           name: bandit-report-${{ matrix.service }}
           path: services/${{ matrix.service }}/bandit-report.json

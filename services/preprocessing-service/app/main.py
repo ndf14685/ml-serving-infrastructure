@@ -94,7 +94,9 @@ app = FastAPI(
     description="Valida y transforma features Iris antes de la inferencia",
     version="1.0.0",
     lifespan=lifespan,
-    docs_url="/docs" if os.getenv("ENVIRONMENT", "development") != "production" else None,
+    docs_url=(
+        "/docs" if os.getenv("ENVIRONMENT", "development") != "production" else None
+    ),
     redoc_url=None,
 )
 

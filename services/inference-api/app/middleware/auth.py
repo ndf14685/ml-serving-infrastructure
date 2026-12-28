@@ -13,7 +13,6 @@ FastAPI Security. La clave se lee del header X-API-Key.
 Comparación con timing-safe para prevenir timing attacks.
 """
 
-import hashlib
 import hmac
 import logging
 import os
