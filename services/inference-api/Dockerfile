@@ -41,8 +41,8 @@ RUN /usr/local/bin/python -m pip --python "$VIRTUAL_ENV" install --no-cache-dir 
 # ── STAGE 2: Final (imagen de producción) ───────────────────
 FROM python:3.11-slim AS final
 
-# Actualizar las herramientas incluidas en la imagen base.
-RUN python -m pip install --no-cache-dir --upgrade pip==26.3.1 setuptools==84.2.1 wheel==0.48.0
+# Solo el builder instala dependencias. La imagen final usa el entorno ya preparado.
+RUN python -m pip uninstall -y setuptools wheel pip
 
 # Metadatos de la imagen (buena práctica)
 LABEL maintainer="Nestor <david.fleitas@gmail.com>" \
