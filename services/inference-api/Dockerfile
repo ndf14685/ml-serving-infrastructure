@@ -27,7 +27,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     VIRTUAL_ENV=/opt/venv
 
 # Crear virtualenv aislado para las dependencias
-RUN python -m venv $VIRTUAL_ENV
+RUN python -m venv --without-pip $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 # Copiar solo requirements primero (aprovecha cache de Docker)
@@ -35,12 +35,14 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 COPY requirements.txt .
 
 # Instalar dependencias sin archivos de cache (reduce tamaño)
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN /usr/local/bin/python -m pip --python "$VIRTUAL_ENV" install --no-cache-dir -r requirements.txt
 
 
 # ── STAGE 2: Final (imagen de producción) ───────────────────
 FROM python:3.11-slim AS final
+
+# Actualizar las herramientas incluidas en la imagen base.
+RUN python -m pip install --no-cache-dir --upgrade setuptools==84.2.1 wheel==0.48.0
 
 # Metadatos de la imagen (buena práctica)
 LABEL maintainer="Nestor <david.fleitas@gmail.com>" \
