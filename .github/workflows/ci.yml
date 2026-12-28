@@ -9,7 +9,7 @@
 # ¡Como un corrector automático de exámenes!
 #
 # 📘 TÉCNICO:
-# Se ejecuta en cada Pull Request a main o staging.
+# Se ejecuta en cada Pull Request a master, main o staging.
 # Jobs: lint → security → test → build (en ese orden).
 # Falla rápido: si lint falla, no se ejecutan los demás.
 # ============================================================
@@ -18,7 +18,7 @@ name: CI — Lint, Security & Test
 
 on:
   pull_request:
-    branches: [main, staging]
+    branches: [master, main, staging]
   push:
     branches: [main]
 
@@ -171,6 +171,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: ./services/${{ matrix.service }}
+          load: true
           push: false
           tags: ml-serving/${{ matrix.service }}:ci-test
           cache-from: type=gha
