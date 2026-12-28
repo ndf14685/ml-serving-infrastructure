@@ -14,14 +14,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 VIRTUAL_ENV=/opt/venv
 RUN python -m venv --without-pip $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
-COPY requirements.txt .
-RUN /usr/local/bin/python -m pip --python "$VIRTUAL_ENV" install --no-cache-dir -r requirements.txt
+COPY requirements-runtime.txt .
+RUN /usr/local/bin/python -m pip --python "$VIRTUAL_ENV" install --no-cache-dir -r requirements-runtime.txt
 
 
 FROM python:3.11-slim AS final
 
 # Actualizar las herramientas incluidas en la imagen base.
-RUN python -m pip install --no-cache-dir --upgrade setuptools==84.2.1 wheel==0.48.0
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3.1 setuptools==84.2.1 wheel==0.48.0
 
 LABEL maintainer="Nestor <david.fleitas@gmail.com>" \
       version="1.0.0" \
