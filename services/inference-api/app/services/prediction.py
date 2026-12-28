@@ -16,11 +16,10 @@ Desacoplado del router para facilitar testing unitario.
 
 import logging
 import os
-from typing import Optional
 
 import numpy as np
 
-from app.middleware.metrics import MODEL_LOADED, PREDICTION_CONFIDENCE, PREDICTION_COUNT
+from app.middleware.metrics import PREDICTION_CONFIDENCE, PREDICTION_COUNT
 
 logger = logging.getLogger(__name__)
 
@@ -59,9 +58,7 @@ def run_prediction(model, features: list) -> dict:
         RuntimeError: Si el modelo falla durante la inferencia.
     """
     if len(features) != 4:
-        raise ValueError(
-            f"Se esperaban 4 features, se recibieron {len(features)}"
-        )
+        raise ValueError(f"Se esperaban 4 features, se recibieron {len(features)}")
 
     # Convertir a array numpy con la forma correcta para sklearn: (1, 4)
     features_array = np.array([features])

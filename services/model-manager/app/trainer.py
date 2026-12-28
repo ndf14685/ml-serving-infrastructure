@@ -20,7 +20,6 @@ from pathlib import Path
 from typing import Optional
 
 import joblib
-import numpy as np
 from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
@@ -100,7 +99,9 @@ def train_model(model_path: str, random_state: int = 42) -> dict:
     accuracy = float(accuracy_score(y_test, y_pred))
 
     logger.info("Accuracy del modelo: %.4f", accuracy)
-    logger.info("\n%s", classification_report(y_test, y_pred, target_names=IRIS_CLASS_NAMES))
+    logger.info(
+        "\n%s", classification_report(y_test, y_pred, target_names=IRIS_CLASS_NAMES)
+    )
 
     # Guarda el modelo en disco
     model_file = Path(model_path)
